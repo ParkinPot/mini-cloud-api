@@ -1,0 +1,108 @@
+All checks passed!
+31 files already formatted
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- <venv>\Scripts\python.exe
+rootdir: <repo>
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 60 items
+
+tests/integration/test_postgres.py::test_migration_can_be_applied_twice PASSED [  1%]
+tests/integration/test_postgres.py::test_success_and_failure_are_both_recorded PASSED [  3%]
+tests/integration/test_postgres.py::test_filter_and_limit PASSED         [  5%]
+tests/integration/test_postgres.py::test_sql_input_is_data_not_code PASSED [  6%]
+tests/integration/test_postgres.py::test_database_down_means_not_ready_and_no_action PASSED [  8%]
+tests/integration/test_proxmox_contract.py::test_start_and_stop_a_real_vm SKIPPED [ 10%]
+tests/unit/test_api.py::test_list_vms PASSED                             [ 11%]
+tests/unit/test_api.py::test_get_vm PASSED                               [ 13%]
+tests/unit/test_api.py::test_start_and_stop_change_state_and_are_recorded[101-start-running] PASSED [ 15%]
+tests/unit/test_api.py::test_start_and_stop_change_state_and_are_recorded[100-stop-stopped] PASSED [ 16%]
+tests/unit/test_api.py::test_wrong_state_is_a_conflict_and_is_recorded[100-start] PASSED [ 18%]
+tests/unit/test_api.py::test_wrong_state_is_a_conflict_and_is_recorded[101-stop] PASSED [ 20%]
+tests/unit/test_api.py::test_unknown_vm[get-/api/v1/vms/999] PASSED      [ 21%]
+tests/unit/test_api.py::test_unknown_vm[post-/api/v1/vms/999/start] PASSED [ 23%]
+tests/unit/test_api.py::test_every_api_route_requires_the_key[get-/api/v1/vms-headers0] PASSED [ 25%]
+tests/unit/test_api.py::test_every_api_route_requires_the_key[get-/api/v1/vms-headers1] PASSED [ 26%]
+tests/unit/test_api.py::test_every_api_route_requires_the_key[get-/api/v1/vms/100-headers0] PASSED [ 28%]
+tests/unit/test_api.py::test_every_api_route_requires_the_key[get-/api/v1/vms/100-headers1] PASSED [ 30%]
+tests/unit/test_api.py::test_every_api_route_requires_the_key[post-/api/v1/vms/101/start-headers0] PASSED [ 31%]
+tests/unit/test_api.py::test_every_api_route_requires_the_key[post-/api/v1/vms/101/start-headers1] PASSED [ 33%]
+tests/unit/test_api.py::test_every_api_route_requires_the_key[post-/api/v1/vms/100/stop-headers0] PASSED [ 35%]
+tests/unit/test_api.py::test_every_api_route_requires_the_key[post-/api/v1/vms/100/stop-headers1] PASSED [ 36%]
+tests/unit/test_api.py::test_every_api_route_requires_the_key[get-/api/v1/operations-headers0] PASSED [ 38%]
+tests/unit/test_api.py::test_every_api_route_requires_the_key[get-/api/v1/operations-headers1] PASSED [ 40%]
+tests/unit/test_api.py::test_backend_failures[50-0.0-504-backend_timeout] PASSED [ 41%]
+tests/unit/test_api.py::test_backend_failures[0-1.0-502-backend_unreachable] PASSED [ 43%]
+tests/unit/test_api.py::test_database_down_leaves_the_vm_untouched PASSED [ 45%]
+tests/unit/test_api.py::test_failed_audit_update_still_reports_the_vm_result PASSED [ 46%]
+tests/unit/test_api.py::test_unexpected_error_hides_details PASSED       [ 48%]
+tests/unit/test_api.py::test_operations_filter_and_limit PASSED          [ 50%]
+tests/unit/test_api.py::test_invalid_input_uses_the_common_error_body[/api/v1/operations?limit=0] PASSED [ 51%]
+tests/unit/test_api.py::test_invalid_input_uses_the_common_error_body[/api/v1/vms/abc] PASSED [ 53%]
+tests/unit/test_api.py::test_unknown_route_uses_the_common_error_body PASSED [ 55%]
+tests/unit/test_api.py::test_health_and_readiness PASSED                 [ 56%]
+tests/unit/test_api.py::test_metrics_use_route_templates PASSED          [ 58%]
+tests/unit/test_api.py::test_request_id_is_echoed_or_replaced PASSED     [ 60%]
+tests/unit/test_api.py::test_logs_are_json_with_the_request_id PASSED    [ 61%]
+tests/unit/test_backends.py::test_concurrent_starts_only_succeed_once PASSED [ 63%]
+tests/unit/test_backends.py::test_proxmox_list_maps_fields PASSED        [ 65%]
+tests/unit/test_backends.py::test_proxmox_start_returns_the_task_id PASSED [ 66%]
+tests/unit/test_backends.py::test_proxmox_stop_returns_the_task_id PASSED [ 68%]
+tests/unit/test_backends.py::test_proxmox_refuses_a_no_op[running-start] PASSED [ 70%]
+tests/unit/test_backends.py::test_proxmox_refuses_a_no_op[stopped-stop] PASSED [ 71%]
+tests/unit/test_backends.py::test_proxmox_unknown_vm PASSED              [ 73%]
+tests/unit/test_backends.py::test_proxmox_error_mapping[raised0-BackendTimeout] PASSED [ 75%]
+tests/unit/test_backends.py::test_proxmox_error_mapping[raised1-BackendUnreachable] PASSED [ 76%]
+tests/unit/test_backends.py::test_proxmox_error_mapping[raised2-BackendUnreachable] PASSED [ 78%]
+tests/unit/test_backends.py::test_proxmox_error_mapping[raised3-BackendUnreachable] PASSED [ 80%]
+tests/unit/test_backends.py::test_proxmox_error_mapping[raised4-BackendUnreachable] PASSED [ 81%]
+tests/unit/test_backends.py::test_tls_is_verified_by_default PASSED      [ 83%]
+tests/unit/test_backends.py::test_secrets_are_not_in_the_settings_repr PASSED [ 85%]
+tests/unit/test_backends.py::test_bad_configuration_fails_at_startup[env0] PASSED [ 86%]
+tests/unit/test_backends.py::test_bad_configuration_fails_at_startup[env1] PASSED [ 88%]
+tests/unit/test_backends.py::test_bad_configuration_fails_at_startup[env2] PASSED [ 90%]
+tests/unit/test_backends.py::test_bad_configuration_fails_at_startup[env3] PASSED [ 91%]
+tests/unit/test_backends.py::test_bad_configuration_fails_at_startup[env4] PASSED [ 93%]
+tests/unit/test_cli.py::test_list_start_stop_and_history PASSED          [ 95%]
+tests/unit/test_cli.py::test_api_errors_are_printed PASSED               [ 96%]
+tests/unit/test_cli.py::test_missing_key PASSED                          [ 98%]
+tests/unit/test_cli.py::test_unreachable_api PASSED                      [100%]
+
+============================== warnings summary ===============================
+<venv>\Lib\site-packages\fastapi\testclient.py:1
+  <venv>\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.6-final-0 _______________
+
+Name                       Stmts   Miss  Cover   Missing
+--------------------------------------------------------
+app\__init__.py                0      0   100%
+app\api\__init__.py            0      0   100%
+app\api\v1\__init__.py         0      0   100%
+app\api\v1\health.py          27      0   100%
+app\api\v1\operations.py       7      0   100%
+app\api\v1\schemas.py         27      0   100%
+app\api\v1\vms.py             21      0   100%
+app\auth.py                   13      0   100%
+app\backends\__init__.py       9      1    89%   10
+app\backends\base.py          18      0   100%
+app\backends\fake.py          52      1    98%   46
+app\backends\proxmox.py       46      0   100%
+app\config.py                 45      0   100%
+app\db\__init__.py             0      0   100%
+app\db\audit_repo.py          33      1    97%   64
+app\db\pool.py                12      0   100%
+app\errors.py                 22      0   100%
+app\logging.py                21      0   100%
+app\main.py                   53      0   100%
+app\metrics.py                 9      0   100%
+app\middleware.py             48      1    98%   56
+app\service.py                51      0   100%
+cli\minicloud.py              55      1    98%   81
+--------------------------------------------------------
+TOTAL                        569      5    99%
+================== 59 passed, 1 skipped, 1 warning in 6.21s ===================

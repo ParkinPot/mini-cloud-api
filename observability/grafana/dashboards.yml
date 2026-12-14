@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: minicloud
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

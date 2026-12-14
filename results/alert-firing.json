@@ -1,0 +1,19 @@
+{
+    "status": "success",
+    "data": {
+        "alerts": [
+            {
+                "labels": {
+                    "alertname": "HighErrorRatio",
+                    "severity": "page"
+                },
+                "annotations": {
+                    "summary": "More than 5% of API requests are failing"
+                },
+                "state": "firing",
+                "activeAt": "2026-12-14T22:05:49.764591511Z",
+                "value": "1e+00"
+            }
+        ]
+    }
+}

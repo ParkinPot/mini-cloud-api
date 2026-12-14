@@ -1,0 +1,13 @@
+{
+  "virtual_users": 50,
+  "duration_s": 150.03,
+  "requests": 135411,
+  "requests_per_s": 902.55,
+  "latency_ms_p50": 49.32,
+  "latency_ms_p95": 79.19,
+  "latency_ms_p99": 93.71,
+  "latency_ms_max": 180.2,
+  "failed_request_ratio": 0,
+  "checks_passed": 135411,
+  "checks_failed": 0
+}

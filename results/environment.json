@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-15",
+  "host_cpu": "13th Gen Intel Core i5-13500HX",
+  "host_ram_gb": 15.7,
+  "os": "Windows 11",
+  "docker_engine": "29.6.1 (Docker Desktop, WSL2 kernel 5.15.167.4)",
+  "docker_cpus": 20,
+  "docker_memory_bytes": 8168779776,
+  "images": ["python:3.12-slim", "postgres:16-alpine", "prom/prometheus:v3.17.0", "grafana/grafana:13.4.0", "grafana/k6:2.4.0"],
+  "uvicorn_workers": 1
+}

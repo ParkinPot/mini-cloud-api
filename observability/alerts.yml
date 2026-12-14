@@ -1,0 +1,20 @@
+groups:
+  - name: minicloud
+    rules:
+      - alert: HighErrorRatio
+        # Only server errors count: 4xx answers are the caller's mistake.
+        expr: |
+          sum(rate(minicloud_http_requests_total{route=~"/api/.*",status=~"5.."}[5m]))
+            / sum(rate(minicloud_http_requests_total{route=~"/api/.*"}[5m])) > 0.05
+        for: 5m
+        labels: {severity: page}
+        annotations:
+          summary: "More than 5% of API requests are failing"
+      - alert: HighLatencyP95
+        expr: |
+          histogram_quantile(0.95, sum by (le) (
+            rate(minicloud_http_request_duration_seconds_bucket{route=~"/api/.*"}[5m]))) > 0.5
+        for: 5m
+        labels: {severity: ticket}
+        annotations:
+          summary: "p95 API latency is above 500 ms"

@@ -1,0 +1,11 @@
+{
+  "measured": "2026-12-15",
+  "size_docker_image_ls": {
+    "multi_stage_python_3_12_slim": "300MB",
+    "single_stage_python_3_12_slim": "311MB",
+    "single_stage_python_3_12": "1.75GB"
+  },
+  "trivy_version": "0.77.0",
+  "vulnerabilities_by_severity": {"CRITICAL": 0, "HIGH": 47, "MEDIUM": 66, "LOW": 69, "UNKNOWN": 14},
+  "with_fixed_version_available": {"MEDIUM": 5, "LOW": 1}
+}

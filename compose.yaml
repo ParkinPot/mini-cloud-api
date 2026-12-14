@@ -1,0 +1,85 @@
+name: minicloud
+
+services:
+  api:
+    build: .
+    image: minicloud-api:local
+    environment:
+      MINICLOUD_API_KEY: ${MINICLOUD_API_KEY:?set it in .env}
+      DATABASE_URL: postgresql://minicloud:${POSTGRES_PASSWORD:?set it in .env}@postgres:5432/minicloud
+      MINICLOUD_BACKEND: ${MINICLOUD_BACKEND:-fake}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      FAKE_LATENCY_MS: ${FAKE_LATENCY_MS:-0}
+      FAKE_ERROR_RATE: ${FAKE_ERROR_RATE:-0}
+      PROXMOX_HOST: ${PROXMOX_HOST:-}
+      PROXMOX_PORT: ${PROXMOX_PORT:-8006}
+      PROXMOX_NODE: ${PROXMOX_NODE:-pve}
+      PROXMOX_USER: ${PROXMOX_USER:-}
+      PROXMOX_TOKEN_NAME: ${PROXMOX_TOKEN_NAME:-}
+      PROXMOX_TOKEN_SECRET: ${PROXMOX_TOKEN_SECRET:-}
+      PROXMOX_VERIFY_TLS: ${PROXMOX_VERIFY_TLS:-true}
+      PROXMOX_CA_BUNDLE: ${PROXMOX_CA_BUNDLE:-}
+    ports: ["127.0.0.1:8000:8000"]
+    # One access-log line per request adds up quickly under load.
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: minicloud
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_DB: minicloud
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "minicloud"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["127.0.0.1:9090:9090"]
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set it in .env}
+      # Read-only dashboards without a login. The port is bound to localhost.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./observability/grafana/datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml:ro
+      - ./observability/grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml:ro
+      - ./observability/grafana/minicloud.json:/var/lib/grafana/dashboards/minicloud.json:ro
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [prometheus]
+
+  # Load generator: docker compose --profile load run --rm k6
+  k6:
+    image: grafana/k6:2.4.0
+    profiles: [load]
+    user: root
+    environment:
+      BASE_URL: http://api:8000
+      API_KEY: ${MINICLOUD_API_KEY:?set it in .env}
+      VUS: ${VUS:-50}
+      RAMP: ${RAMP:-30s}
+      STEADY: ${STEADY:-2m}
+      RUN: ${RUN:-1}
+    volumes:
+      - ./loadtest:/scripts:ro
+      - ./results:/results
+    command: ["run", "/scripts/k6-mixed.js"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
